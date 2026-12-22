@@ -5,6 +5,7 @@
 .frame {
   position: relative;
   contain: layout paint;
+  clip-path: var(--carousel-frame-clip, none);
   overflow: hidden;
 }
 

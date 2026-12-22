@@ -304,3 +304,17 @@
     translate: none;
   }
 }
+
+@media (max-width: 640px) {
+  .callout {
+    margin-inline: auto;
+    justify-items: center;
+    text-align: center;
+    gap: 12px;
+  }
+
+  .caption {
+    max-inline-size: 29ch;
+    text-wrap: balance;
+  }
+}

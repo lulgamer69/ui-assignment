@@ -247,8 +247,12 @@
   }
 
   .navigation {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 36px;
+    /* Both link groups share the same tracks and outer gutters. */
+    grid-template-columns: repeat(2, minmax(0, max-content));
+    justify-content: space-between;
+    gap: 36px clamp(16px, 6vw, 28px);
+    max-inline-size: 420px;
+    margin-inline: auto;
   }
 
   .brand {
@@ -257,10 +261,9 @@
 
   .columns,
   .columns:last-child {
-    grid-column: 1;
+    grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 16px;
+    grid-template-columns: subgrid;
   }
 
   .columns ul {
@@ -331,6 +334,12 @@
   .backToTop:hover svg,
   .socialButton:hover svg {
     transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 279px) {
+  .navigation {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
