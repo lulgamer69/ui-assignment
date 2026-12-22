@@ -1,0 +1,202 @@
+/* Use a high-contrast display serif with similar cap metrics when IvyOra is unavailable. */
+@font-face {
+  font-family: "Membership Bodoni";
+  src: url("/fonts/bodoni-moda/bodoni-moda-display-latin.woff2") format("woff2");
+  font-weight: 500;
+  size-adjust: 97.8%;
+  ascent-override: 98%;
+  descent-override: 22%;
+  font-display: swap;
+}
+
+.section {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  max-inline-size: 1440px;
+  margin-inline: auto;
+  background: #fbf4e6;
+  color: #fdfdfd;
+}
+
+.portrait {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 35% center;
+  filter: brightness(0.87);
+  z-index: -1;
+}
+
+/* Extend over both seams, clipping the artwork only at the frame edges. */
+.paper {
+  --unit: calc(100cqw / 1440);
+  position: absolute;
+  inset: calc(-48 * var(--unit)) 0 calc(-59 * var(--unit));
+  overflow: clip;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* The outer PNGs were exported cropped. Anchor their visible pixels inside
+   the full Figma layer boxes so the paper texture never stretches. */
+.paper img {
+  position: absolute;
+  max-width: none;
+  width: calc(674 * var(--unit));
+  height: calc(78 * var(--unit));
+  object-fit: contain;
+  pointer-events: auto;
+}
+
+.top-left {
+  top: 0;
+  left: calc(-391 * var(--unit));
+  object-position: right;
+}
+
+.top-center {
+  top: var(--unit);
+  left: calc(211 * var(--unit));
+}
+
+.top-right {
+  top: calc(5 * var(--unit));
+  left: calc(871 * var(--unit));
+  object-position: left;
+}
+
+.paper .bottom-left,
+.paper .bottom-right {
+  bottom: 0;
+  width: calc(1036 * var(--unit));
+  height: calc(120 * var(--unit));
+}
+
+.bottom-left {
+  left: calc(-150 * var(--unit));
+  object-position: right;
+}
+
+.bottom-right {
+  left: calc(810 * var(--unit));
+  object-position: left;
+}
+
+.content {
+  min-block-size: max(360px, calc(100cqw * 700 / 1440));
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: clamp(20px, 2.22222cqw, 32px);
+  padding: 48px 16px;
+  text-align: center;
+}
+
+.label {
+  margin: 0;
+  font: 700 16px / 1.2 "Inter Tight", Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.title {
+  margin: 0;
+  font: 500 clamp(26px, 3.88889cqw, 56px) / 1.4
+    "IvyOra Display", "IvyOra Section Medium", ivyora-display, "Membership Bodoni", Georgia, serif;
+  font-synthesis: none;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.button {
+  appearance: none;
+  min-inline-size: 184px;
+  min-block-size: 40px;
+  padding: 10px 24px;
+  background: #008000;
+  color: #fff;
+  border: 0;
+  border-radius: 20px;
+  font: 600 16px / 1.2 "Inter Tight", Arial, sans-serif;
+  letter-spacing: 0;
+}
+
+.button span {
+  display: block;
+}
+
+/* Give both labels grayscale glyph edges, as in the Figma export. */
+@media screen and (forced-colors: none) {
+  @supports (background-clip: text) {
+    .label,
+    .button span {
+      background-color: currentColor;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+}
+
+@media (min-width: 1440px) {
+  .content {
+    min-block-size: 700px;
+    align-content: start;
+    padding-block-start: 210px;
+    gap: 32px;
+  }
+
+  /* Figma rounds the text frames to whole pixels but keeps percentage leading. */
+  .label,
+  .title {
+    margin-inline-end: 1px;
+  }
+
+  .label {
+    inline-size: 103px;
+    block-size: 19px;
+  }
+
+  .title {
+    inline-size: 935px;
+    block-size: 156px;
+  }
+
+  .button {
+    display: grid;
+    place-items: center;
+    inline-size: 184px;
+    block-size: 40px;
+    position: relative;
+    inset-inline-start: 10px;
+  }
+
+  .button span {
+    inline-size: 136px;
+    block-size: 19px;
+    white-space: nowrap;
+  }
+}
+
+.button:is(:hover, :focus-visible, [data-pressed]) {
+  color: #004f27;
+  background: #e6f0e5;
+  box-shadow: inset 0 0 0 1px #004f27;
+}
+
+@media (max-width: 239px) {
+  .content {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: clamp(4px, 6vw, 16px);
+    overflow-wrap: anywhere;
+  }
+
+  .button {
+    min-inline-size: min(184px, 100%);
+    max-inline-size: 100%;
+    padding-inline: clamp(4px, 6vw, 24px);
+  }
+}

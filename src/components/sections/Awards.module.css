@@ -1,0 +1,306 @@
+/* Use a display face with similar cap and numeral proportions when IvyOra is unavailable. */
+@font-face {
+  font-family: "Awards Caslon";
+  src: url("/fonts/libre-caslon-display/libre-caslon-display-latin.woff2") format("woff2");
+  font-weight: 500;
+  size-adjust: 102%;
+  ascent-override: 94%;
+  descent-override: 22%;
+  font-display: swap;
+}
+
+/* Match IvyOra's open, unfooted 4 when the primary face is unavailable. */
+@font-face {
+  font-family: "Awards Four";
+  src: local("Times New Roman"), local("TimesNewRomanPSMT");
+  font-weight: 500;
+  size-adjust: 108%;
+  ascent-override: 88.78%;
+  descent-override: 20.78%;
+  unicode-range: U+0034;
+}
+
+.section {
+  max-inline-size: 1440px;
+  margin-inline: auto;
+  container-type: inline-size;
+  overflow: clip;
+  background: #fdfdfd;
+  color: #001500;
+}
+
+/* The smaller layout keeps the text, photos, and button in normal reading order. */
+.layout {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  gap: clamp(20px, 4vw, 40px);
+  padding: clamp(32px, 6vw, 72px) clamp(10px, 4vw, 40px);
+  overflow-wrap: anywhere;
+}
+
+.label {
+  margin: 0;
+  font: normal 700 16px / 1.2 "Inter Tight", Arial, sans-serif;
+  letter-spacing: 0;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.statements {
+  display: grid;
+  gap: clamp(12px, 3vw, 24px);
+  max-inline-size: 100%;
+}
+
+.statement {
+  margin: 0;
+  font: normal 500 clamp(20px, 5.5vw, 58px) / 1.2
+    "IvyOra Section Medium", "IvyOra Display", ivyora-display, "Awards Four", "Awards Caslon", Georgia, serif;
+  font-synthesis: none;
+  font-variant-numeric: lining-nums proportional-nums;
+  font-kerning: normal;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.photos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+  gap: clamp(8px, 2vw, 20px);
+  inline-size: min(100%, 680px);
+}
+
+.photoFrame img {
+  max-inline-size: 100%;
+  block-size: auto;
+  filter: grayscale(1);
+  pointer-events: none;
+}
+
+.callout {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  inline-size: min(100%, 346px);
+}
+
+.caption {
+  margin: 0;
+  inline-size: 100%;
+  font: normal 400 16px / 1.4 "Inter Tight Regular", "Inter Tight", Arial, sans-serif;
+  font-synthesis: none;
+  letter-spacing: 0;
+}
+
+.desktopBreak {
+  display: none;
+}
+
+.button {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  inline-size: min(100%, 231px);
+  min-block-size: 44px;
+  padding: 10px clamp(8px, 4vw, 24px);
+  border: 0;
+  border-radius: 20px;
+  color: #fff;
+  background: #008000;
+  font: normal 600 16px / 1.2 "Inter Tight", Arial, sans-serif;
+  letter-spacing: 0;
+  text-align: center;
+  opacity: 1;
+}
+
+/* Render the text with grayscale edges over the light surface and green button. */
+@media screen and (forced-colors: none) {
+  @supports (background-clip: text) {
+    .label,
+    .caption,
+    .button span {
+      background-color: currentColor;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+}
+
+@media (min-width: 360px) {
+  .photos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Scale the measured desktop arrangement until the full Figma artboard fits. */
+@media (min-width: 1160px) {
+  .layout {
+    --unit: calc(100cqw / 1440);
+    display: block;
+    inline-size: calc(1440 * var(--unit));
+    block-size: calc(837 * var(--unit));
+    content-visibility: auto; /* Explicit artboard height reserves its space offscreen. */
+    padding: 0;
+  }
+
+  .statements,
+  .photos {
+    display: contents;
+  }
+
+  .label {
+    position: absolute;
+    inset: calc(173 * var(--unit)) auto auto calc(617 * var(--unit));
+    inline-size: calc(207 * var(--unit));
+    block-size: calc(19 * var(--unit));
+    font-size: calc(16 * var(--unit));
+    white-space: nowrap;
+  }
+
+  .statement {
+    position: absolute;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    inset: calc(var(--top) * var(--unit)) auto auto calc(var(--left) * var(--unit));
+    inline-size: calc(var(--width) * var(--unit));
+    block-size: calc(86 * var(--unit));
+    font-size: calc(72 * var(--unit));
+    white-space: nowrap;
+  }
+
+  /* Reinforce hairlines without separately painting a glyph outline. */
+  .statement > span {
+    --edge: calc(0.23 * var(--unit));
+    text-shadow: var(--edge) 0 currentColor, calc(-1 * var(--edge)) 0 currentColor,
+      0 var(--edge) currentColor, 0 calc(-1 * var(--edge)) currentColor;
+    translate: 0 calc(1 * var(--unit));
+    scale: 1.002 var(--awards-scale-y, 0.985);
+  }
+
+  .statement:nth-child(2) > span {
+    scale: 1.0112 var(--awards-scale-y, 0.985);
+  }
+
+  .statement:nth-child(3) > span {
+    scale: 0.9929 var(--awards-scale-y, 0.985);
+  }
+
+  .plus {
+    position: relative;
+    display: inline-block;
+    inline-size: 0.44em;
+    block-size: 0.42em;
+    /* Use the bottom of the cross box as its baseline. */
+    overflow: hidden;
+    vertical-align: 0.155em;
+    color: transparent;
+    text-shadow: none;
+  }
+
+  .plus::before,
+  .plus::after {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    translate: -50% -50%;
+    background: #001500;
+  }
+
+  .plus::before {
+    inline-size: 0.42em;
+    block-size: 0.02em;
+  }
+
+  .plus::after {
+    inline-size: 0.02em;
+    block-size: 0.42em;
+  }
+
+  @media (forced-colors: active) {
+    .plus {
+      overflow: visible;
+      vertical-align: baseline;
+      color: CanvasText;
+    }
+
+    .plus::before,
+    .plus::after {
+      display: none;
+    }
+  }
+
+  .photoFrame {
+    position: absolute;
+    inset: calc(var(--top) * var(--unit)) auto auto calc(var(--left) * var(--unit));
+    inline-size: calc(var(--frame-width) * var(--unit));
+    block-size: calc(var(--frame-height) * var(--unit));
+  }
+
+  /* Let the pre-rotated image extend past the unrotated frame, as it does in Figma. */
+  .photoFrame img {
+    inline-size: calc(var(--art-width) * var(--unit));
+    block-size: calc(var(--art-height) * var(--unit));
+    max-inline-size: none;
+  }
+
+  .callout {
+    position: absolute;
+    inset: calc(586 * var(--unit)) auto auto calc(319 * var(--unit));
+    inline-size: calc(346 * var(--unit));
+    gap: calc(16 * var(--unit));
+  }
+
+  .caption {
+    block-size: calc(44 * var(--unit));
+    font-size: calc(16 * var(--unit));
+  }
+
+  .desktopBreak {
+    display: initial;
+  }
+
+  .button {
+    inline-size: calc(231 * var(--unit));
+    block-size: calc(40 * var(--unit));
+    min-block-size: 0;
+    padding: calc(10 * var(--unit)) calc(24 * var(--unit));
+    border-radius: calc(20 * var(--unit));
+    font-size: calc(16 * var(--unit));
+    white-space: nowrap;
+  }
+
+  .button span {
+    inline-size: calc(183 * var(--unit));
+    block-size: calc(19 * var(--unit));
+  }
+}
+
+@media (min-width: 1440px) {
+  .layout {
+    /* Preserve the Figma pixels even when the viewport has a scrollbar. */
+    --unit: 1px;
+  }
+}
+
+.button:is(:hover, :focus-visible, [data-pressed]) {
+  color: #004f27;
+  background: #e6f0e5;
+  box-shadow: inset 0 0 0 1px #004f27;
+}
+
+/* Keep the fitted text widths and use the measured 86px line boxes at 1440px. */
+@media (width: 1440px) {
+  .statement > span {
+    --awards-scale-y: 1;
+    line-height: 86px;
+    translate: none;
+  }
+}

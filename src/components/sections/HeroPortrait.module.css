@@ -1,0 +1,181 @@
+/* This is the fixed 400 face, shared by neither the navbar nor the bold hero dates. */
+@font-face {
+  font-family: "Inter Tight Regular";
+  src: url("/fonts/inter-tight/inter-tight-regular-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.panel {
+  position: relative;
+  overflow: clip;
+  /* Bring the photo under the paper: the desktop photo starts 65px below the paper's top. */
+  margin-block-start: calc(-65.09 * var(--portrait-unit));
+  background: #23170f;
+  color: #fff;
+  text-align: start;
+}
+
+.photoFrame {
+  aspect-ratio: 1440 / 838;
+}
+
+.photo {
+  inline-size: 100%;
+  block-size: 100%;
+  /* Let DevTools select the full Figma layer instead of the already cropped PNG. */
+  pointer-events: none;
+}
+
+/* On narrow screens, put the message below the photo where it has room to wrap. */
+.message {
+  max-inline-size: 620px;
+  margin-inline: auto;
+  padding: clamp(16px, 4vw, 32px) var(--hero-gutter) clamp(24px, 5vw, 48px);
+  overflow-wrap: anywhere;
+}
+
+.heading {
+  margin: 0 0 0.75rem;
+  font: 300 clamp(22px, 4vw, 32px) / 1 var(--font-ivyora-text), Georgia, serif;
+  letter-spacing: 0;
+  font-synthesis: none;
+}
+
+/* Match Figma's Regular face without letting the browser synthesize bold or italic. */
+.copy {
+  margin: 0;
+  font-family: "Inter Tight Regular", "Inter Tight", Arial, sans-serif;
+  font-size: clamp(14px, 2.7vw, 18px);
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.4;
+  letter-spacing: 0;
+  font-kerning: normal;
+  font-synthesis: none;
+}
+
+/* Match the reference's grayscale text edges on the portrait. */
+@media screen and (forced-colors: none) {
+  @supports (background-clip: text) {
+    .copy {
+      background-color: currentColor;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+}
+
+.desktopBreak {
+  display: none;
+}
+
+/* On a single-row poster layout, the photo already overlaps the poster group. */
+@media (min-width: 768px) {
+  .panel {
+    margin-block-start: 0;
+  }
+
+  .photoFrame {
+    position: relative;
+    inset-inline-start: calc(-219 * var(--portrait-unit));
+    inline-size: calc(1851 * var(--portrait-unit));
+    block-size: calc(838 * var(--portrait-unit));
+    aspect-ratio: auto;
+  }
+
+  .photo {
+    position: absolute;
+    /* Align the pre-cropped PNG to the page edge inside the wider Figma layer. */
+    inset-inline-start: calc(219 * var(--portrait-unit));
+    inline-size: calc(1440 * var(--portrait-unit));
+  }
+}
+
+/* Keep the Figma text sizes wherever the photo has room beside the singer. */
+@media (min-width: 1160px) {
+  .panel {
+    block-size: calc(838 * var(--portrait-unit));
+  }
+
+  .message {
+    position: absolute;
+    inset-block-start: calc(272 * var(--portrait-unit));
+    inset-inline-end: clamp(16px, calc(16px + (100cqw - 1160px) * 0.3357), 110px);
+    inline-size: 438px;
+    block-size: 331px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .heading {
+    inline-size: 201.01px;
+    block-size: 32px;
+    margin-block-end: 24px;
+    /* Fit the lighter cut inside the original heading frame. */
+    font-size: 30.5px;
+    line-height: 32px;
+  }
+
+  .copy {
+    block-size: 275px;
+    font-size: 18px;
+  }
+
+  .desktopBreak {
+    display: initial;
+  }
+}
+
+/* Keep the exact left offset in the 1440px artboard, including with a scrollbar. */
+@media (min-width: 1440px) {
+  .message {
+    inset-inline: calc((100% - 1440px) / 2 + 892px) auto;
+  }
+}
+
+.reflection {
+  display: none;
+}
+
+@media (min-width: 1441px) {
+  .photoFrame {
+    margin-inline-start: calc((100% - 1440px) / 2);
+  }
+
+  .reflection {
+    display: block;
+    position: absolute;
+    inset-block-start: 0;
+    inline-size: 1440px;
+    block-size: 838px;
+    scale: -1 1;
+    pointer-events: none;
+  }
+
+  .reflectionLeft {
+    inset-inline-end: calc(50% + 720px);
+  }
+
+  .reflectionRight {
+    inset-inline-start: calc(50% + 720px);
+  }
+}
+
+/* Stretch only the edge pixels so the wide fill cannot repeat the subject. */
+@supports (object-view-box: inset(0 93.75% 0 0)) {
+  @media (min-width: 1441px) {
+    .reflection {
+      inline-size: calc((100% - 1440px) / 2);
+    }
+
+    .reflectionLeft {
+      object-view-box: inset(0 93.75% 0 0);
+    }
+
+    .reflectionRight {
+      object-view-box: inset(0 0 0 93.75%);
+    }
+  }
+}

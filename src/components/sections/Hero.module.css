@@ -1,0 +1,184 @@
+/* Fit the desktop display face to the measured Figma title. */
+@font-face {
+  font-family: "Hero Caslon";
+  src: url("/fonts/libre-caslon-display/libre-caslon-display-latin.woff2") format("woff2");
+  font-weight: 500;
+  size-adjust: 105%;
+  ascent-override: 94%;
+  descent-override: 22%;
+  font-display: block;
+}
+
+.hero {
+  --hero-gutter: clamp(8px, 4vw, 40px);
+  max-inline-size: 1440px;
+  margin-inline: auto;
+  color: #001500;
+  text-align: center;
+}
+
+/* Keep the intro centered and gradually increase its top spacing as the screen gets wider. */
+.intro {
+  inline-size: min(1177px, calc(100% - 2 * var(--hero-gutter)));
+  margin-inline: auto;
+  padding-block-start: clamp(20px, 6.9vw, 98px);
+}
+
+.kickerText,
+.dates {
+  font-family: "Inter Tight", Arial, sans-serif;
+  text-transform: uppercase;
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(5px, 1.15vw, 16px);
+  margin: 0 0 clamp(12px, 1.7vw, 24px);
+  font-size: clamp(11px, 2.7vw, 24px);
+}
+
+.kickerText {
+  margin: 0;
+  min-inline-size: 0;
+  font-weight: 400;
+  line-height: 1;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+/* Keep the actual element square so Chrome inspects the same 16px box as Figma. */
+.diamond {
+  position: relative;
+  flex: 0 0 auto;
+  inline-size: 0.68em;
+  aspect-ratio: 1;
+  margin-inline: 0.14em;
+}
+
+/* Rotate only the artwork. The tips extend past the square without changing its size. */
+.diamond::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #008000;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.title {
+  margin: 0;
+  font: 500 clamp(10px, 7.75vw, 34px) / 1.2 "Hero Caslon", Georgia, serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.dates {
+  inline-size: min(100%, 399px);
+  margin: clamp(16px, 3.9vw, 56px) auto 0;
+  color: #767676;
+  font-size: clamp(12px, 1.8vw, 16px);
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+/* Give the larger title room to grow on tablets and reach 72px on desktop. */
+@media (min-width: 640px) {
+  .title {
+    font-size: clamp(34px, 5.35vw, 72px);
+  }
+}
+
+.media {
+  inline-size: 100cqw;
+  margin-inline: calc((100% - 100cqw) / 2);
+  container-type: inline-size;
+  background-color: #23170f;
+}
+
+.portraitStage {
+  --portrait-unit: calc(100cqw / 1440);
+  position: relative;
+  isolation: isolate;
+}
+
+@media (min-width: 768px) {
+  .portraitStage {
+    /* Start the photo halfway under the torn-paper transition. */
+    margin-block-start: calc(-65.09 * var(--portrait-unit));
+  }
+}
+
+/* Match the measured Figma boxes at the 1440px desktop reference width. */
+@media (min-width: 1440px) {
+  .portraitStage {
+    --portrait-unit: 1px;
+  }
+
+  .hero {
+    /* The navbar ends at 70px. This puts the start of the intro at 170px. */
+    padding-block-start: 100px;
+  }
+
+  .intro {
+    inline-size: 1177px;
+    block-size: 314px;
+    margin-inline: 132px auto;
+    padding-block-start: 0;
+  }
+
+  .headingGroup {
+    block-size: 220px;
+  }
+
+  .kicker {
+    inline-size: 530.25px;
+    block-size: 24px;
+    gap: 16px;
+    margin: 0 auto 24px;
+  }
+
+  .kickerText {
+    flex: 0 0 453px;
+    block-size: 24px;
+    font-size: 24px;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+
+  /* A 16px square rotated by 45 degrees occupies about 22.63px horizontally. */
+  .diamond {
+    inline-size: 16px;
+    block-size: 16px;
+    margin-inline: 3.3125px;
+  }
+
+  .title {
+    /* Figma rounds the box to 172px. Keep its 120% text line spacing. */
+    block-size: 172px;
+    font-size: 72px;
+    word-spacing: -5px;
+    text-shadow: 0.34px 0 currentColor, -0.34px 0 currentColor,
+      0 0.34px currentColor, 0 -0.34px currentColor;
+  }
+
+  .dates {
+    inline-size: 399px;
+    block-size: 38px;
+    margin: 56px auto 0;
+    font-size: 16px;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+}
+
+@media (width: 1440px) {
+  .portraitStage {
+    /* The 417px poster group overlays the first 105px of the portrait. */
+    margin-block-start: -105px;
+  }
+}

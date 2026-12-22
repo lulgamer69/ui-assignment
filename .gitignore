@@ -1,0 +1,29 @@
+# Dependencies, build output, and local tooling
+/node_modules/
+/.next/
+/out/
+/coverage/
+/next-env.d.ts
+*.tsbuildinfo
+*.log
+/.vercel/
+/.netlify/
+/.vscode/
+/.idea/
+.DS_Store
+Thumbs.db
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+.envrc
+.npmrc
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Local design exports and supplied font source
+/frames/
+/src/app/fonts/Ivy-Ora-Text-Light.otf

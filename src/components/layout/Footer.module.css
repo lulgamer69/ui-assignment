@@ -1,0 +1,372 @@
+@font-face {
+  font-family: "General Sans";
+  src: url("/fonts/general-sans/GeneralSans-Variable.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+.band {
+  background: #fdfdfd;
+  padding: clamp(56px, 8.264vw, 119px) 32px clamp(44px, 5.8334vw, 84px);
+}
+
+.footer {
+  max-inline-size: 1376px;
+  margin-inline: auto;
+  font: 500 14px / 1 "General Sans", Arial, sans-serif;
+  font-synthesis: none;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: 0;
+  color: #111;
+}
+
+.footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.footer a:is(:hover, :focus-visible) {
+  color: #006321;
+}
+
+.footer a:focus-visible {
+  outline: 2px solid #008000;
+  outline-offset: 5px;
+}
+
+.navigation,
+.bottom {
+  display: grid;
+  align-items: center;
+  justify-items: start;
+}
+
+/* Keep the surrounding paper margins outside the measured footer group. */
+.group {
+  display: grid;
+  /* Composite the text together to avoid colored subpixel edges at reduced zoom. */
+}
+
+.navigation {
+  grid-template-columns: 333fr 101.77fr 308.46fr 97.77fr 322fr;
+  padding-inline: calc(99 / 1376 * 100%) calc(114 / 1376 * 100%);
+}
+
+.columns {
+  display: flex;
+  justify-content: space-between;
+  inline-size: 100%;
+}
+
+.columns:last-child {
+  grid-column: 5;
+}
+
+.columns ul {
+  display: grid;
+  align-content: start;
+  gap: 24px;
+}
+
+/* Use the line box for each link instead of the font's taller inline bounds.
+   Round fractional advances up like Figma's hug-content measurements. */
+.columns li > :where(a, button) {
+  display: block;
+  inline-size: fit-content;
+  inline-size: calc-size(fit-content, round(up, size, 1px));
+}
+
+.brand {
+  grid-column: 3;
+  inline-size: 100%;
+  max-inline-size: 308.46px;
+  justify-self: center;
+}
+
+.brand img {
+  inline-size: 100%;
+  aspect-ratio: 308.46 / 49;
+}
+
+.divider {
+  position: relative;
+  /* Overlap the bottom row's padding so its original bounds stay intact. */
+  z-index: 1;
+  overflow: visible;
+  margin: 74px 0 -1px;
+  border: 0;
+  block-size: 1px;
+  background: #f4f0eb;
+}
+
+/* Expand the hover area without changing the one-pixel rule or row positions. */
+.divider::after {
+  content: "";
+  position: absolute;
+  inset: -6px 0;
+}
+
+.bottom {
+  grid-template-columns: 482fr 316fr 233fr 203fr;
+  padding-inline-start: calc(142 / 1376 * 100%);
+  padding-block-start: 32px;
+}
+
+.copyright {
+  font: inherit;
+  inline-size: min(296px, 100%);
+}
+
+.credit {
+  min-inline-size: 135px;
+}
+
+.backToTop span {
+  min-inline-size: 67px;
+}
+
+.socials {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  width: 127.73px;
+  color: #111;
+}
+
+.socials svg {
+  display: block;
+  width: 29.24px;
+  height: 29.24px;
+  fill: currentColor;
+}
+
+.socials li:first-child svg {
+  width: 29.74px;
+  height: 29.74px;
+}
+
+.backToTop {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+@media (min-width: 1440px) {
+  .band {
+    /* The full Figma export ends at y=6662. */
+    padding-block-end: 85px;
+  }
+
+  .columns .contactLabel > :where(a, button) {
+    inline-size: 75px;
+  }
+
+  .footer {
+    position: relative;
+    inset-inline-start: -0.26px;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1199px) {
+  .navigation {
+    /* Reserve 267px per pair of link columns and a 16px gutter on each side. */
+    grid-template-columns: 1fr min(308.46px, 100% - 566px) 1fr;
+    column-gap: 16px;
+    padding-inline: 0;
+  }
+
+  .brand {
+    grid-column: 2;
+  }
+
+  .columns:last-child {
+    grid-column: 3;
+  }
+
+  .bottom {
+    grid-template-columns: 1fr 127.73px 1fr;
+    padding-inline: 0;
+  }
+
+  .backToTop {
+    grid-area: 1 / 3;
+    justify-self: end;
+  }
+
+  .credit {
+    grid-area: 1 / 3;
+    margin-inline-start: 5vw;
+  }
+}
+
+@media (max-width: 899px) {
+  .divider {
+    margin-block-start: 44px;
+  }
+
+  .navigation {
+    grid-template-columns: 1fr 1fr;
+    gap: 42px 10%;
+    padding: 0;
+  }
+
+  .brand {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .columns:last-child {
+    grid-column: 2;
+  }
+
+  .bottom {
+    grid-template-columns: repeat(2, auto);
+    gap: 28px;
+    justify-content: space-between;
+    padding-inline-start: 0;
+  }
+
+  .socials,
+  .backToTop {
+    justify-self: end;
+  }
+}
+
+@media (max-width: 640px) {
+  .band {
+    padding-inline: 20px;
+  }
+
+  .navigation {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+
+  .brand {
+    inline-size: 76%;
+  }
+
+  .columns,
+  .columns:last-child {
+    grid-column: 1;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 16px;
+  }
+
+  .columns ul {
+    line-height: 1.35;
+    gap: 18px;
+  }
+
+  .bottom {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 24px;
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  .socials,
+  .backToTop {
+    justify-self: center;
+  }
+
+  .socials {
+    grid-row: 1;
+  }
+}
+
+.textAction,
+.socialButton {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  line-height: inherit;
+}
+
+.textAction:is(:hover, :focus-visible, [data-pressed]),
+.socialButton:is(:hover, :focus-visible, [data-pressed]) {
+  color: #006321;
+}
+
+.columns :is(a, button),
+.backToTop {
+  background-image: linear-gradient(#7ea785, #7ea785);
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  background-size: 0 1px;
+  padding-block-end: 2px;
+}
+
+.columns :is(a, button):is(:hover, :focus-visible, [data-pressed]),
+.backToTop:is(:hover, :focus-visible) {
+  background-size: 100% 1px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .columns :is(a, button),
+  .backToTop {
+    transition: color 180ms ease, background-size 210ms ease;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .backToTop svg,
+  .socialButton svg {
+    transition: transform 180ms ease;
+  }
+
+  .backToTop:hover svg,
+  .socialButton:hover svg {
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 239px) {
+  .band {
+    padding-inline: clamp(4px, 5vw, 20px);
+  }
+
+  .columns,
+  .columns:last-child {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bottom {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer {
+    overflow-wrap: anywhere;
+  }
+
+  .socials {
+    inline-size: min(100%, 127.73px);
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .credit,
+  .backToTop span {
+    min-inline-size: 0;
+  }
+}
+
+.socialButton[aria-label="Facebook"]:is(:hover, :focus-visible, [data-pressed]) { color: #1877f2; }
+.socialButton[aria-label="Pinterest"]:is(:hover, :focus-visible, [data-pressed]) { color: #e60023; }
+.socialButton[aria-label="Instagram"]:is(:hover, :focus-visible, [data-pressed]) svg > circle:first-child {
+  fill: url(#footer-instagram);
+}

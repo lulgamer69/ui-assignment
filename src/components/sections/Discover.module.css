@@ -1,0 +1,324 @@
+/* Match the Figma heading's proportions when IvyOra Display is unavailable. */
+@font-face {
+  font-family: "Discover Caslon";
+  src: url("/fonts/libre-caslon-display/libre-caslon-display-latin.woff2") format("woff2");
+  font-weight: 500;
+  size-adjust: 103%;
+  ascent-override: 94%;
+  descent-override: 22%;
+  font-display: swap;
+}
+
+.section {
+  --pixel: calc(100cqw / 1440);
+  position: relative;
+  max-inline-size: 1440px;
+  margin-inline: auto;
+  container-type: inline-size;
+  overflow: clip;
+  background: #fbf4e6;
+}
+
+.artboard {
+  position: relative;
+  aspect-ratio: 1440 / 837;
+  pointer-events: none;
+}
+
+.layer {
+  position: absolute;
+  inset: calc(var(--y) * var(--pixel)) auto auto calc(var(--x) * var(--pixel));
+  inline-size: calc(var(--width) * var(--pixel));
+  block-size: calc(var(--height) * var(--pixel));
+}
+
+.layer img {
+  position: absolute;
+  inset: calc(var(--paint-y) * var(--pixel)) auto auto calc(var(--paint-x) * var(--pixel));
+  inline-size: calc(var(--image-width) * var(--pixel));
+  max-inline-size: none;
+}
+
+.heading {
+  position: absolute;
+  inset: 0;
+  color: #001500;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.eyebrow,
+.title {
+  position: absolute;
+  margin: 0;
+}
+
+.eyebrow {
+  inset: calc(120 * var(--pixel)) auto auto calc(645 * var(--pixel));
+  inline-size: calc(151 * var(--pixel));
+  block-size: calc(19 * var(--pixel));
+  font: normal 700 calc(16 * var(--pixel)) / 1.2 "Inter Tight", Arial, sans-serif;
+  letter-spacing: 0;
+}
+
+.title {
+  inset: calc(171 * var(--pixel)) auto auto calc(253 * var(--pixel));
+  inline-size: calc(935 * var(--pixel));
+  block-size: calc(156 * var(--pixel));
+  font: normal 500 calc(56 * var(--pixel)) / 1.4
+    "IvyOra Section Medium", "IvyOra Display", ivyora-display, "Discover Caslon", Georgia, serif;
+  font-synthesis: none;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .artboard {
+    min-block-size: 180px;
+  }
+
+  .heading {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 22px 10px;
+  }
+
+  .eyebrow,
+  .title {
+    position: static;
+    inline-size: auto;
+    block-size: auto;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+  }
+
+  .title {
+    font-size: clamp(16px, 5cqw, 28px);
+    text-wrap: balance;
+  }
+
+  .desktopBreak {
+    display: none;
+  }
+}
+
+.events {
+  position: absolute;
+  inset: calc(407 * var(--pixel)) auto auto calc(272 * var(--pixel));
+  inline-size: calc(900 * var(--pixel));
+  display: grid;
+  row-gap: calc(24 * var(--pixel));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #001500;
+  font: normal 400 calc(16 * var(--pixel)) / 1.2 "Inter Tight Regular", "Inter Tight", Arial, sans-serif;
+  letter-spacing: 0;
+}
+
+.event {
+  position: relative;
+  margin-inline-start: calc(var(--row-offset) * var(--pixel));
+  inline-size: calc(898 * var(--pixel));
+  min-block-size: calc(80 * var(--pixel));
+  padding-block-end: calc(23 * var(--pixel));
+}
+
+/* The 1px stroke is centered on the bottom edge of each desktop row. */
+.eventDivider {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: calc(-1.05 * var(--pixel));
+  inline-size: calc(899.11 * var(--pixel));
+  block-size: 1px;
+  transform: translateY(-50%);
+  background: rgb(0 21 0 / 50%);
+}
+
+/* Keep the thin visible rule but give DevTools a larger pointer target. */
+.eventDivider::after {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
+}
+
+.eventDetails {
+  position: relative;
+  inline-size: calc(696 * var(--pixel));
+  block-size: calc(56 * var(--pixel));
+}
+
+.eventCopy {
+  display: grid;
+  grid-template-rows: calc(29 * var(--pixel)) calc(19 * var(--pixel));
+  row-gap: calc(8 * var(--pixel));
+  inline-size: calc(var(--copy-width) * var(--pixel));
+  min-block-size: calc(56 * var(--pixel));
+}
+
+.eventTitle,
+.eventCopy p {
+  margin: 0;
+}
+
+.eventTitle {
+  font: inherit;
+  font-size: calc(24 * var(--pixel));
+  inline-size: calc(var(--title-width) * var(--pixel));
+}
+
+.eventDate {
+  position: absolute;
+  inset: calc(5 * var(--pixel)) auto auto calc(551 * var(--pixel));
+  display: grid;
+  grid-template-rows: repeat(2, calc(19 * var(--pixel)));
+  row-gap: calc(8 * var(--pixel));
+  inline-size: calc(145 * var(--pixel));
+  white-space: nowrap;
+}
+
+.eventDate > span {
+  inline-size: calc(139 * var(--pixel));
+}
+
+.register {
+  position: absolute;
+  inset: calc(8 * var(--pixel)) auto auto calc(790 * var(--pixel));
+  display: grid;
+  place-items: center;
+  inline-size: calc(108 * var(--pixel));
+  block-size: calc(40 * var(--pixel));
+  padding: calc(10 * var(--pixel)) calc(24 * var(--pixel));
+  border: 0;
+  border-radius: calc(20 * var(--pixel));
+  color: #fff;
+  background: #008000;
+  font: normal 600 calc(16 * var(--pixel)) / 1.2 "Inter Tight", Arial, sans-serif;
+  white-space: nowrap;
+  appearance: none;
+  letter-spacing: 0;
+}
+
+.register span {
+  inline-size: calc(60 * var(--pixel));
+  block-size: calc(19 * var(--pixel));
+}
+
+/* Keep the type free of colored subpixel edges in the browser. */
+@media screen and (forced-colors: none) {
+  @supports (background-clip: text) {
+    .eyebrow,
+    .register span {
+      background-color: currentColor;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+}
+
+@media (max-width: 800px) {
+  .section {
+    padding-block-start: max(158px, calc(350 * var(--pixel)));
+  }
+
+  .artboard {
+    position: absolute;
+    inset: 0 0 auto;
+  }
+
+  .heading {
+    pointer-events: none;
+  }
+
+  .events {
+    position: relative;
+    inset: auto;
+    inline-size: auto;
+    margin-inline: clamp(10px, 7vw, 48px);
+    padding-block-end: 36px;
+    row-gap: 16px;
+    font-size: 16px;
+  }
+
+  .event {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    inline-size: auto;
+    min-block-size: 0;
+    margin: 0;
+    padding-block-end: 16px;
+  }
+
+  .eventDivider {
+    inset-inline-start: 0;
+    inline-size: 100%;
+  }
+
+  .eventDetails {
+    display: contents;
+  }
+
+  .eventCopy {
+    grid-template-rows: none;
+    flex-basis: 100%;
+    inline-size: auto;
+    min-block-size: 0;
+    row-gap: 5px;
+    overflow-wrap: anywhere;
+  }
+
+  .eventTitle {
+    font-size: 20px;
+    inline-size: auto;
+  }
+
+  .eventDate,
+  .register {
+    position: static;
+  }
+
+  .eventDate {
+    grid-template-rows: none;
+    inline-size: auto;
+    row-gap: 4px;
+    white-space: normal;
+  }
+
+  .eventDate > span {
+    inline-size: auto;
+  }
+
+  .register {
+    inline-size: 108px;
+    block-size: 40px;
+    padding: 10px 24px;
+    border-radius: 20px;
+    font-size: 16px;
+  }
+
+  .register span {
+    inline-size: 60px;
+    block-size: 19px;
+  }
+}
+
+.register:is(:hover, :focus-visible, [data-pressed]) {
+  color: #004f27;
+  background: #e6f0e5;
+  box-shadow: inset 0 0 0 1px #004f27;
+}
+
+@media (width: 1440px) {
+  .title {
+    /* Reinforce the display face while keeping the 56px type and measured box. */
+    -webkit-text-stroke: 0.4px currentColor;
+  }
+}

@@ -1,0 +1,98 @@
+.strip {
+  inline-size: 100cqw;
+  margin-inline: calc((100% - 100cqw) / 2);
+  container-type: inline-size;
+  position: relative;
+  z-index: 1;
+  overflow: clip;
+  margin-block-start: clamp(18px, 3vw, 40px);
+}
+
+.group {
+  --frame-unit: calc(100cqw / 1440);
+  padding-inline: var(--hero-gutter);
+}
+
+.gallery {
+  --carousel-card: 66cqw;
+  --carousel-height: calc(var(--carousel-card) * 268 / 222);
+  --carousel-gap: clamp(10px, 1.65cqw, 24px);
+  --carousel-inset: calc((100cqw - var(--carousel-card)) / 2);
+  --curve-start: calc(100% - 3.5cqw - 2px);
+  --curve-width: 150%;
+  --curve-height: 27cqw;
+  --curve-color: #fdfdfd;
+  margin-inline: calc(-1 * var(--hero-gutter));
+}
+
+.posterImage {
+  border-radius: 10% 10% 0 0 / 8.3% 8.3% 0 0;
+  transition: filter 260ms ease;
+}
+
+@media (hover: hover) {
+  .posterImage:hover {
+    filter: saturate(1.09) brightness(1.07);
+  }
+}
+
+@media (min-width: 600px) {
+  .gallery {
+    --carousel-card: calc((100cqw - var(--carousel-gap) * 2 - 4cqw) / 3);
+  }
+}
+
+@media (min-width: 1025px) {
+  .gallery {
+    /* Interpolate from three tablet cards to the six-card desktop composition. */
+    --carousel-card: calc(1076px - 74.3cqw);
+    --carousel-inset: max(0px, calc((1200px - 100cqw) * 2));
+    --carousel-image-height: calc(var(--carousel-card) * 268 / 222);
+    --carousel-height: calc(var(--carousel-image-height) - (100cqw - 1024px) * .114);
+  }
+}
+
+@media (min-width: 1200px) {
+  .gallery {
+    --carousel-card: 15.4cqw;
+    --carousel-inset: 0px;
+    --carousel-height: 16.95cqw;
+    --carousel-image-height: calc(var(--carousel-card) * 268 / 222);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .posterImage {
+    transition: none;
+  }
+}
+
+@media (min-width: 1441px) {
+  .group { --frame-unit: 1px; }
+}
+
+/* The reference group extends off both sides of the 1440px artboard. */
+@media (width: 1440px) {
+  .group {
+    position: relative;
+    inset-inline-start: -256.54px;
+    inline-size: 1952.07px;
+    block-size: 417px;
+    padding-inline: 256.54px 255.53px;
+  }
+
+  .gallery {
+    --carousel-card: 221.9px;
+    --carousel-height: 267.99px;
+    --carousel-image-height: 267.99px;
+    --carousel-start-offset: -8.91px;
+    --curve-start: 194px;
+    --curve-width: 120.3%;
+    --curve-height: 223px;
+    margin-inline: 0;
+  }
+
+  .posterImage {
+    border-radius: 20px;
+  }
+}

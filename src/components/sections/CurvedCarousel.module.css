@@ -1,0 +1,94 @@
+.carousel {
+  container-type: inline-size;
+}
+
+.frame {
+  position: relative;
+  contain: layout paint;
+  overflow: hidden;
+}
+
+.frame::after {
+  /* Cover fractional edge pixels outside the scrolling layer. */
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  block-size: 2px;
+  background: var(--curve-color);
+  pointer-events: none;
+}
+
+.viewport {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--carousel-gap);
+  block-size: var(--carousel-height);
+  padding-inline-start: var(--carousel-inset);
+  margin-inline-start: var(--carousel-start-offset, 0px);
+  overflow: auto hidden;
+  scroll-padding-inline-start: var(--carousel-inset);
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+}
+
+.viewport:focus-visible {
+  outline: 2px solid #008000;
+  outline-offset: -3px;
+}
+
+.slide {
+  flex: 0 0 var(--carousel-card);
+  block-size: var(--carousel-image-height, var(--carousel-height));
+  scroll-snap-align: start;
+}
+
+.slide img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.curve {
+  position: absolute;
+  inset-block-start: var(--curve-start);
+  inset-inline-start: 50%;
+  inline-size: var(--curve-width);
+  block-size: var(--curve-height);
+  border-radius: 50%;
+  background: var(--curve-color);
+  margin-inline-start: calc(var(--curve-width) / -2);
+  /* The frame anchors the curve while the scroll region receives its pointer events. */
+  clip-path: ellipse(50% 50%);
+}
+
+.progress {
+  display: flex;
+  gap: 5px;
+  inline-size: 62px;
+  margin: 4px auto 0;
+}
+
+.progress span {
+  flex: 1;
+  block-size: 3px;
+  border-radius: 99px;
+  background: #becbbf;
+}
+
+.progress span[data-active="true"] {
+  background: #08752d;
+}
+
+@media (min-width: 1000px) {
+  .progress {
+    display: none;
+  }
+}
+
+/* Match the highlight to the actual ellipse hit area in DevTools. */
+.curve:hover,
+.viewport:focus-visible .curve {
+  box-shadow: inset 0 3px 0 var(--curve-highlight, #00800030);
+}

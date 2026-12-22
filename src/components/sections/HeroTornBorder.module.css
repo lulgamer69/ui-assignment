@@ -1,0 +1,70 @@
+/* Keep the full Figma panel sizes and clip the parts outside the page. */
+.border {
+  position: relative;
+  z-index: 1;
+  overflow: clip;
+  block-size: calc(130.09 * var(--frame-unit));
+  margin-block-start: clamp(6px, 1.5vw, 12px);
+  margin-inline: calc(-1 * var(--hero-gutter));
+}
+
+.leftPanel,
+.rightPanel {
+  position: absolute;
+  inset-block-start: 0;
+  inline-size: calc(837.22 * var(--frame-unit));
+  block-size: 100%;
+}
+
+.leftPanel {
+  inset-inline-start: calc(-103 * var(--frame-unit));
+}
+
+.rightPanel {
+  inset-inline-start: calc(715 * var(--frame-unit));
+}
+
+.paper {
+  pointer-events: none;
+  position: absolute;
+  inset-block-start: 0;
+  inline-size: calc(734.22 * var(--frame-unit));
+  block-size: 100%;
+}
+
+.leftPanel .paper {
+  /* The PNG begins at the page edge, 103px inside the original left panel. */
+  inset-inline-start: calc(103 * var(--frame-unit));
+}
+
+.rightPanel .paper {
+  inset-inline-start: 0;
+  transform: scaleX(-1);
+}
+
+@media (min-width: 1441px) {
+  .leftPanel {
+    inset-inline-start: 0;
+    inline-size: calc(50% + 14.22px);
+  }
+
+  .rightPanel {
+    inset-inline-start: calc(50% - 5px);
+    inline-size: calc(50% + 5px);
+  }
+
+  .leftPanel .paper,
+  .rightPanel .paper {
+    inset-inline-start: 0;
+    inline-size: 100%;
+  }
+}
+
+@media (width: 1440px) {
+  .border {
+    /* The portrait starts 312px into the poster group and sits under the paper. */
+    position: absolute;
+    inset: 246.91px 255.53px auto 256.54px;
+    margin: 0;
+  }
+}

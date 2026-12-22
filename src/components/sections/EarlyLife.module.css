@@ -1,0 +1,259 @@
+.section {
+  max-inline-size: 1440px;
+  margin-inline: auto;
+  container-type: inline-size;
+  overflow: clip;
+  background: #fbf4e6;
+  color: #001500;
+  text-align: start;
+}
+
+/* On phones the content follows reading order and can grow with the text. */
+.layout {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-areas: "chapter" "school" "young" "lead" "foundation";
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(18px, 4vw, 32px);
+  padding: clamp(20px, 6vw, 56px) clamp(10px, 5vw, 44px);
+  overflow-wrap: anywhere;
+}
+
+.chapter {
+  grid-area: chapter;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.chapterNumber {
+  margin: 0;
+  font: normal 700 16px / 1.2 "Inter Tight", Arial, sans-serif;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.title,
+.lead {
+  margin: 0;
+  font-family: var(--font-ivyora-text), Georgia, serif;
+  font-weight: 300;
+  font-style: normal;
+  line-height: 1.2;
+  letter-spacing: 0;
+  font-synthesis: none;
+}
+
+.title {
+  font-size: clamp(24px, 5vw, 32px);
+}
+
+.portrait {
+  justify-self: center;
+  align-self: center;
+  block-size: auto;
+  max-inline-size: 100%;
+}
+
+.schoolPortrait {
+  grid-area: school;
+  inline-size: 188px;
+}
+
+.youngPortrait {
+  grid-area: young;
+  inline-size: 346px;
+}
+
+.lead {
+  grid-area: lead;
+  font-size: clamp(23px, 4.8vw, 40px);
+}
+
+.desktopBreak {
+  display: none;
+}
+
+.foundation {
+  grid-area: foundation;
+  font: normal 400 16px / 1.4 "Inter Tight Regular", "Inter Tight", Arial, sans-serif;
+  letter-spacing: 0;
+  font-synthesis: none;
+}
+
+.foundation p {
+  margin: 0;
+}
+
+.foundation p + p {
+  margin-block-start: 19.4px;
+}
+
+/* Match Figma's grayscale text edges without changing wrapping. */
+@media screen and (forced-colors: none) {
+  @supports (background-clip: text) {
+    .foundation p {
+      background-color: currentColor;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+}
+
+.note {
+  position: absolute;
+  z-index: -1;
+}
+
+.note img {
+  inline-size: 100%;
+  block-size: auto;
+  pointer-events: none;
+}
+
+.doubleNote {
+  inset: 12% auto auto 4%;
+  inline-size: min(68%, 539px);
+}
+
+.singleNote {
+  inset: auto 2% 5% auto;
+  inline-size: min(34%, 267px);
+}
+
+/* Give the portraits a shared row once there is space for both crops. */
+@media (min-width: 360px) {
+  .layout {
+    grid-template-areas: "chapter chapter" "school young" "lead lead" "foundation foundation";
+    grid-template-columns: minmax(0, 188fr) minmax(0, 346fr);
+  }
+}
+
+@media (min-width: 720px) {
+  .layout {
+    grid-template-areas: "chapter chapter" "school young" "lead foundation";
+    grid-template-columns: minmax(0, 667fr) minmax(0, 346fr);
+  }
+
+  .schoolPortrait {
+    justify-self: start;
+  }
+
+  .youngPortrait {
+    justify-self: start;
+  }
+}
+
+/* Use Figma's coordinates on wide screens, scaling them until the full artboard fits. */
+@media (min-width: 1160px) {
+  .layout {
+    --unit: calc(100cqw / 1440);
+    display: block;
+    inline-size: calc(1440 * var(--unit));
+    block-size: calc(837 * var(--unit));
+    content-visibility: auto; /* Explicit artboard height reserves its space offscreen. */
+    padding: 0;
+  }
+
+  .chapter,
+  .portrait,
+  .lead,
+  .foundation {
+    position: absolute;
+  }
+
+  .chapter {
+    inset: calc(80 * var(--unit)) auto auto calc(642 * var(--unit));
+    inline-size: calc(156 * var(--unit));
+    gap: calc(12 * var(--unit));
+  }
+
+  .chapterNumber {
+    inline-size: calc(84 * var(--unit));
+    block-size: calc(19 * var(--unit));
+    font-size: calc(16 * var(--unit));
+    white-space: nowrap;
+  }
+
+  .title {
+    inline-size: 100%;
+    block-size: calc(76 * var(--unit));
+    font-size: calc(32 * var(--unit));
+    letter-spacing: -0.025em;
+    white-space: nowrap;
+  }
+
+  .schoolPortrait {
+    inset: calc(106 * var(--unit)) auto auto calc(40 * var(--unit));
+    inline-size: calc(188 * var(--unit));
+    block-size: calc(204 * var(--unit));
+  }
+
+  .youngPortrait {
+    inset: calc(40 * var(--unit)) auto auto calc(1054 * var(--unit));
+    inline-size: calc(346 * var(--unit));
+    block-size: calc(357 * var(--unit));
+  }
+
+  .lead {
+    inset: calc(437 * var(--unit)) auto auto calc(40 * var(--unit));
+    inline-size: calc(667 * var(--unit));
+    block-size: calc(288 * var(--unit));
+    font-size: calc(40 * var(--unit));
+    /* Preserve the six Figma lines with the wider Text Light face. */
+    letter-spacing: -0.016em;
+    text-indent: calc(114 * var(--unit));
+  }
+
+  .desktopBreak {
+    display: initial;
+  }
+
+  .foundation {
+    inset: calc(437 * var(--unit)) auto auto calc(1054 * var(--unit));
+    inline-size: calc(346 * var(--unit));
+    block-size: calc(330 * var(--unit));
+    font-size: calc(16 * var(--unit));
+  }
+
+  .foundation p + p {
+    /* Leave space between the paragraphs without changing their 140% line height. */
+    margin-block-start: calc(19.4 * var(--unit));
+  }
+
+  .doubleNote {
+    inset: calc(45.91 * var(--unit)) auto auto calc(112.45 * var(--unit));
+    inline-size: calc(558.82 * var(--unit));
+    block-size: calc(679.76 * var(--unit));
+  }
+
+  .doubleNote img {
+    /* The rotated export is tighter than the vector frame selected in Figma. */
+    position: absolute;
+    inset-inline-start: calc(96.55 * var(--unit));
+    inline-size: calc(539 * var(--unit));
+    max-inline-size: none;
+  }
+
+  .singleNote {
+    inset: calc(187 * var(--unit)) auto auto calc(798 * var(--unit));
+    inline-size: calc(184.6 * var(--unit));
+    block-size: calc(577.13 * var(--unit));
+  }
+
+  .singleNote img {
+    position: absolute;
+    inset-block-start: calc(28 * var(--unit));
+    inline-size: calc(267 * var(--unit));
+    max-inline-size: none;
+  }
+}
+
+@media (min-width: 1440px) {
+  .layout {
+    /* The desktop coordinates stay exact even when Chrome reserves scrollbar space. */
+    --unit: 1px;
+  }
+}

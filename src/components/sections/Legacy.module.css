@@ -1,0 +1,268 @@
+/* Calibrate the fallback faces to the three-line Figma heading. */
+@font-face {
+  font-family: "Legacy Display";
+  src: url("/fonts/libre-caslon-display/libre-caslon-display-latin.woff2") format("woff2");
+  font-weight: 500;
+  size-adjust: 104.35%;
+  ascent-override: 94%;
+  descent-override: 22%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Legacy Display";
+  src: url("/fonts/bodoni-moda/bodoni-moda-italic.ttf") format("truetype");
+  font-weight: 500;
+  font-style: italic;
+  size-adjust: 96%;
+  ascent-override: 94%;
+  descent-override: 22%;
+  font-display: swap;
+}
+
+.section {
+  color: #fdfdfd;
+  background: #001500;
+  padding-block: clamp(64px, 8.4vw, 121px) clamp(56px, 7vw, 100px);
+}
+
+.intro {
+  inline-size: min(100% - 32px, 1000px);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0;
+  font: 700 16px / 1.2 "Inter Tight", Arial, sans-serif;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: clamp(20px, 2.25vw, 32px) 0 0;
+  font: 500 clamp(27px, 4.1vw, 56px) / 1.2
+    "IvyOra Section Medium", "IvyOra Display", ivyora-display, "Legacy Display", Georgia, serif;
+  font-synthesis: none;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.title em {
+  font-style: italic;
+  color: #ffcf55;
+}
+
+.description {
+  max-inline-size: 668px;
+  margin: 24px auto 0;
+  font: 400 16px / 1.4 "Inter Tight Regular", "Inter Tight", Arial, sans-serif;
+  letter-spacing: 0;
+  font-synthesis: none;
+  overflow-wrap: anywhere;
+}
+
+.cta {
+  appearance: none;
+  display: inline-grid;
+  min-block-size: 40px;
+  max-inline-size: 100%;
+  place-items: center;
+  margin-block-start: 24px;
+  padding: 10px clamp(10px, 4vw, 24px);
+  border: 0;
+  box-shadow: inset 0 0 0 1px #008000;
+  border-radius: 20px;
+  color: #fff;
+  background: #008000;
+  font: 600 16px / 1.2 "Inter Tight", Arial, sans-serif;
+  text-decoration: none;
+  letter-spacing: 0;
+}
+
+.cta:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.desktopBreak {
+  display: none;
+}
+
+.gallery {
+  --carousel-card: 66cqw;
+  --carousel-height: 78cqw;
+  --carousel-gap: clamp(12px, 2.78cqw, 40px);
+  --carousel-inset: 17cqw;
+  --curve-start: 90%;
+  --curve-width: 176%;
+  --curve-height: 44%;
+  --curve-color: #001500;
+  --curve-highlight: #acdba760;
+  inline-size: 100%;
+  margin: clamp(40px, 5.6vw, 80px) auto 0;
+  scroll-margin-block-start: 80px;
+}
+
+.gallery img {
+  object-position: top;
+}
+
+@media (min-width: 641px) {
+  .gallery {
+    --carousel-card: min(25.7521cqw, 370.83px);
+    --carousel-height: min(28.4722cqw, 410px);
+    --carousel-image-height: min(32.7118cqw, 471.05px);
+    --carousel-inset: calc((100cqw - 3 * var(--carousel-card) - 2 * var(--carousel-gap)) / 2);
+    /* Preserve the Foundation's Figma ellipse dimensions and gallery height. */
+    --curve-start: min(26.3708cqw, 379.74px);
+    --curve-width: 176.3194%;
+    --curve-height: min(18.5597cqw, 267.26px);
+  }
+}
+
+@media (min-width: 960px) {
+  .desktopBreak {
+    display: initial;
+  }
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block-start: clamp(24px, 2.8vw, 40px);
+}
+
+.actions .cta {
+  margin-block-start: 0;
+}
+
+.actions .cta:last-child,
+.cta.outline {
+  background: transparent;
+  opacity: 1;
+}
+
+.closing {
+  inline-size: min(100% - 32px, 549px);
+  margin: clamp(32px, 4.25vw, 61px) auto 0;
+  text-align: center;
+}
+
+.closing .description {
+  margin: 0;
+}
+
+.closing .cta {
+  margin-block-start: clamp(24px, 2.8vw, 40px);
+}
+
+/* Use grayscale edges on small type to match the Figma export. */
+@media screen and (forced-colors: none) {
+  @supports (background-clip: text) {
+    .eyebrow,
+    .description,
+    .cta span {
+      background-color: currentColor;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+}
+
+@media (min-width: 1440px) {
+  .section {
+    block-size: 1347px;
+    padding-block: 120px 0;
+  }
+
+  .intro {
+    inline-size: 935px;
+  }
+
+  .eyebrow {
+    position: relative;
+    inset-inline-start: 0.5px;
+    inline-size: 223px;
+    block-size: 19px;
+    margin-inline: auto;
+  }
+
+  .title {
+    position: relative;
+    inset-inline-start: 0.5px;
+    block-size: 201px;
+    margin-block-start: 32px;
+    text-wrap: nowrap;
+  }
+
+  .intro .description {
+    block-size: 66px;
+  }
+
+  .actions {
+    inline-size: 512px;
+    margin-inline: auto;
+  }
+
+  .actions .cta:first-child {
+    inline-size: 262px;
+  }
+
+  .actions .cta:last-child {
+    inline-size: 238px;
+  }
+
+  .actions .cta {
+    grid-template-columns: minmax(0, 1fr);
+    block-size: 40px;
+    padding: 10px 24px;
+    white-space: nowrap;
+  }
+
+  .cta span {
+    inline-size: 100%;
+    block-size: 19px;
+  }
+
+  .actions .cta:last-child {
+    padding-inline: 25px;
+  }
+
+  .gallery {
+    margin-block-start: 100px;
+  }
+
+  .closing {
+    position: relative;
+    inset-inline-start: 0.5px;
+    margin-block-start: 51px;
+  }
+
+  .closing .description {
+    block-size: 44px;
+  }
+
+  .closing .cta {
+    inline-size: 206px;
+    block-size: 40px;
+    padding-inline: 25px;
+    position: relative;
+    inset-inline-start: -0.5px;
+  }
+}
+
+.cta:is(:hover, :focus-visible, [data-pressed]) {
+  color: #004f27;
+  background: #e6f0e5;
+  box-shadow: inset 0 0 0 1px #004f27;
+}
+.cta.outline:is(:hover, :focus-visible, :active),
+.actions .cta:last-child:is(:hover, :focus-visible, :active) {
+  color: #f4fff2;
+  background: #195d29;
+  box-shadow: inset 0 0 0 1px #a9dc9e;
+}

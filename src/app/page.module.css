@@ -1,0 +1,54 @@
+.heroBand {
+  container-type: inline-size;
+}
+
+.creamBand {
+  background: #fbf4e6;
+}
+
+.whiteBand {
+  background: #fdfdfd;
+}
+
+/* Extend the membership artwork through the gutters while leaving the
+   measured artboards in place. The mirrored edge crops contain no page content. */
+@media (min-width: 1441px) {
+  .membershipBand {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .membershipBand::before,
+  .membershipBand::after {
+    content: "";
+    position: absolute;
+    /* Underlap the artboard to cover fractional pixels at browser zoom levels. */
+    inline-size: calc((100% - 1440px) / 2 + 2px);
+    z-index: -1;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    scale: -1 1;
+    pointer-events: none;
+  }
+
+  .membershipBand::before {
+    inset-inline-start: 0;
+  }
+
+  .membershipBand::after {
+    inset-inline-end: 0;
+  }
+
+  .membershipBand::before,
+  .membershipBand::after {
+    inset-block: -48px -59px;
+  }
+
+  .membershipBand::before {
+    background-image: url("/images/wide-bands/membership-left-edge.webp");
+  }
+
+  .membershipBand::after {
+    background-image: url("/images/wide-bands/membership-right-edge.webp");
+  }
+}
