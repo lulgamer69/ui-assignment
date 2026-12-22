@@ -5,7 +5,6 @@
 .frame {
   position: relative;
   contain: layout paint;
-  clip-path: var(--carousel-frame-clip, none);
   overflow: hidden;
 }
 
@@ -14,6 +13,7 @@
   content: "";
   position: absolute;
   inset: auto 0 0;
+  z-index: var(--curve-edge-layer, auto);
   block-size: 2px;
   background: var(--curve-color);
   pointer-events: none;
@@ -57,11 +57,12 @@
   inset-inline-start: 50%;
   inline-size: var(--curve-width);
   block-size: var(--curve-height);
-  border-radius: 50%;
+  z-index: var(--curve-layer, auto);
+  border-radius: var(--curve-radius, 50%);
   background: var(--curve-color);
   margin-inline-start: calc(var(--curve-width) / -2);
   /* The frame anchors the curve while the scroll region receives its pointer events. */
-  clip-path: ellipse(50% 50%);
+  clip-path: var(--curve-clip, ellipse(50% 50%));
 }
 
 .progress {

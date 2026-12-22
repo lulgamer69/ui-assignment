@@ -22,8 +22,11 @@
   --curve-width: 150%;
   --curve-height: 27cqw;
   --curve-color: #fdfdfd;
-  /* Clip the scrolling layer itself so fractional poster pixels cannot escape the curve. */
-  --carousel-frame-clip: inset(0 0 5px);
+  /* Keep the upper arc and fill continuously below it, above the scrolling posters. */
+  --curve-radius: 50% 50% 0 0 / 50% 50% 0 0;
+  --curve-clip: none;
+  --curve-layer: 1;
+  --curve-edge-layer: 2;
   background-color: var(--curve-color);
   margin-inline: calc(-1 * var(--hero-gutter));
 }
